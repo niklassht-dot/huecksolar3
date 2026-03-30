@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hueck Solarthermal Technologies | Global Industrial CSP</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --hst-navy: #002D5A;
+            --hst-blue: #005EB8;
+            --hst-light-blue: #E6F0F9;
+            --text-dark: #1A1C1E;
+            --text-gray: #4A5568;
+            --bg-gray: #F8FAFC;
+            --white: #FFFFFF;
+            --border: #D1D9E6;
+            --max-width: 1200px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--text-dark); line-height: 1.6; }
+
+        /* --- Global Components --- */
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+        .section-padding { padding: 100px 0; }
+        .badge { display: inline-block; padding: 6px 12px; background: var(--hst-light-blue); color: var(--hst-blue); font-size: 13px; font-weight: 600; border-radius: 4px; margin-bottom: 20px; }
+        h2 { font-size: 36px; font-weight: 700; color: var(--hst-navy); margin-bottom: 24px; }
+        p { color: var(--text-gray); font-size: 17px; }
+
+        .btn { display: inline-flex; align-items: center; padding: 14px 30px; border-radius: 4px; font-weight: 600; transition: var(--transition); text-decoration: none; cursor: pointer; }
+        .btn-primary { background: var(--hst-blue); color: var(--white); }
+        .btn-primary:hover { background: var(--hst-navy); transform: translateY(-1px); }
+        .btn-outline { border: 2px solid var(--hst-navy); color: var(--hst-navy); }
+        .btn-outline:hover { background: var(--hst-navy); color: white; }
+
+        /* --- Navigation --- */
+        header { position: sticky; top: 0; background: var(--white); border-bottom: 1px solid var(--border); z-index: 1000; padding: 20px 0; }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 20px; font-weight: 800; color: var(--hst-navy); letter-spacing: -0.5px; }
+        .logo span { color: var(--hst-blue); }
+        .nav-links { list-style: none; display: flex; gap: 40px; }
+        .nav-links a { text-decoration: none; color: var(--hst-navy); font-weight: 500; font-size: 15px; }
+        .nav-links a:hover { color: var(--hst-blue); }
+
+        /* --- Hero Section --- */
+        .hero { position: relative; padding: 120px 0; background: linear-gradient(rgba(0,45,90,0.05), rgba(255,255,255,1)); overflow: hidden; }
+        .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; }
+        .hero h1 { font-size: 56px; line-height: 1.15; color: var(--hst-navy); font-weight: 700; margin-bottom: 30px; }
+        .hero-img { width: 100%; border-radius: 8px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 1px solid var(--border); }
+
+        /* --- Partners --- */
+        .partners { padding: 40px 0; border-bottom: 1px solid var(--border); background: var(--white); }
+        .logo-grid { display: flex; justify-content: space-between; align-items: center; filter: grayscale(1); opacity: 0.6; }
+        .logo-grid span { font-weight: 700; font-size: 16px; color: var(--hst-navy); }
+
+        /* --- Technology Section --- */
+        .tech-section { background: var(--bg-gray); }
+        .tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; }
+        .tech-card { background: var(--white); padding: 40px; border-radius: 4px; border-top: 4px solid var(--hst-blue); box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .tech-card h3 { font-size: 22px; margin-bottom: 16px; color: var(--hst-navy); }
+
+        /* --- Advantage Section --- */
+        .advantage-item { display: flex; gap: 24px; margin-bottom: 40px; }
+        .advantage-icon { flex-shrink: 0; width: 40px; height: 40px; background: var(--hst-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+
+        /* --- Founders Section --- */
+        .founder-card { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; background: var(--hst-navy); color: white; border-radius: 8px; padding: 50px; align-items: center; }
+        .founder-info h3 { font-size: 28px; margin-bottom: 10px; }
+        .founder-info span { opacity: 0.8; display: block; margin-bottom: 20px; font-family: monospace; }
+        .founder-img-placeholder { width: 100%; aspect-ratio: 1; background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+        /* --- Awards Section --- */
+        .awards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .award-box { border: 1px solid var(--border); padding: 30px; border-radius: 4px; text-align: center; }
+
+        /* --- Footer --- */
+        footer { background: #1A1C1E; color: white; padding: 80px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 40px; font-size: 14px; opacity: 0.6; }
+
+        /* Animation */
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .hero-grid, .tech-grid, .founder-card, .footer-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-inner">
+            <div class="logo">HUECK SOLAR<span>TECHNOLOGIES</span></div>
+            <ul class="nav-links">
+                <li><a href="#tech">Technologie</a></li>
+                <li><a href="#advantages">Vorteile</a></li>
+                <li><a href="#about">Über uns</a></li>
+                <li><a href="#contact" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px; color: white;">Kontakt</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <span class="badge">Innovationsführer Jan 2025</span>
+                    <h1>Nachhaltige Grundlast für die globale Industrie.</h1>
+                    <p>Patentierte CSP-Technologie aus Deutschland. Sicher, skalierbar und unabhängig von chemischen Batteriespeichern durch hocheffiziente Feststoffspeicherung.</p>
+                    <div style="margin-top: 40px; display: flex; gap: 16px;">
+                        <a href="#tech" class="btn btn-primary">Technologie entdecken</a>
+                        <a href="#about" class="btn btn-outline">Das Unternehmen</a>
+                    </div>
+                </div>
+                <div class="hero-content reveal">
+                    <div class="hero-img" style="background: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=800') center/cover; height: 450px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Bar -->
+        <section class="partners">
+            <div class="container">
+                <div class="logo-grid">
+                    <span>DLR PARTNER</span>
+                    <span>SIEMENS ENERGY</span>
+                    <span>BMWi GEFÖRDERT</span>
+                    <span>ACWA POWER AWARD</span>
+                    <span>DEWA WINNER</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Explained -->
+        <section class="tech-section section-padding" id="tech">
+            <div class="container">
+                <div style="max-width: 700px;" class="reveal">
+                    <h2>Die Revolution der Solarthermie.</h2>
+                    <p>HST kombiniert additive Fertigung mit physikalisch überlegenen Wärmeträgern für eine wartungsarme und langlebige Energiegewinnung.</p>
+                </div>
+                
+                <div class="tech-grid">
+                    <div class="tech-card reveal">
+                        <h3>Drucklose Luft</h3>
+                        <p>Als Wärmeträger eliminiert Luft Explosionsrisiken und Druckverluste. Das Ergebnis ist ein robustes System mit minimalem Wartungsaufwand.</p>
+                    </div>
+                    <div class="tech-card reveal">
+                        <h3>3D-Druck SiC</h3>
+                        <p>Receiver-Komponenten aus Siliziumkarbid (SiC) ermöglichen extreme Temperaturbeständigkeit und eine modulare Massenproduktion.</p>
+                    </div>
+                    <div class="tech-card reveal">
+                        <h3>Feststoffspeicher</h3>
+                        <p>Keine Batterien notwendig. Unsere integrierten thermischen Speicher bieten über Jahrzehnte hinweg konstante Kapazität.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advantages -->
+        <section class="section-padding" id="advantages">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="reveal">
+                        <h2>Industrielle Vorteile</h2>
+                        <div class="advantage-item">
+                            <div class="advantage-icon">✓</div>
+                            <div>
+                                <h4>Höchste Sicherheit</h4>
+                                <p>Druckloses System, ideal für industrielle Standorte und sicherheitskritische Infrastrukturen.</p>
+                            </div>
+                        </div>
+                        <div class="advantage-item">
+                            <div class="advantage-icon">✓</div>
+                            <div>
+                                <h4>Skalierbarkeit</h4>
+                                <p>Der modulare Aufbau ermöglicht Anlagen jeder Größe – von lokalen Fabriken bis hin zu Kraftwerksparks.</p>
+                            </div>
+                        </div>
+                        <div class="advantage-item">
+                            <div class="advantage-icon">✓</div>
+                            <div>
+                                <h4>IP-geschützt</h4>
+                                <p>Aktuell konkurrenzlose Marktposition durch umfassende Schutzrechtsanmeldungen weltweit.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reveal">
+                        <div class="awards-grid">
+                            <div class="award-box">
+                                <h4 style="color:var(--hst-blue)">Innovation Award</h4>
+                                <p>ACWA Power<br>Südafrika</p>
+                            </div>
+                            <div class="award-box">
+                                <h4 style="color:var(--hst-blue)">Winner 2024</h4>
+                                <p>DEWA Innovation Challenge<br>VAE</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team -->
+        <section class="section-padding tech-section" id="about">
+            <div class="container">
+                <div class="founder-card reveal">
+                    <div class="founder-img-placeholder" style="background: url('https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&q=80&w=400') center/cover;"></div>
+                    <div class="founder-info">
+                        <span class="badge" style="background:rgba(255,255,255,0.1); color:white;">Leadership</span>
+                        <h3>Dr.-Ing. Ulrich Hueck & Dr. Julian Hueck</h3>
+                        <span>CEO & CFO | Gründungsstandort Gauting bei München</span>
+                        <p style="color: rgba(255,255,255,0.8);">"Wir verbinden deutsche Ingenieurskunst mit globalem Skalierungspotenzial. Unsere Partnerschaften mit dem DLR und Siemens Energy validieren unseren Weg in die CO2-freie industrielle Zukunft."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="color:white; margin-bottom: 24px;">HUECK SOLAR<span>TECHNOLOGIES</span></div>
+                    <p style="color:rgba(255,255,255,0.6);">B2B Renewable Energy Solutions<br>Gauting / Munich, Germany</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 24px;">Quick Links</h4>
+                    <ul style="list-style:none; opacity: 0.7;">
+                        <li>Technologie</li>
+                        <li>Partnerschaften</li>
+                        <li>Investoren</li>
+                        <li>Impressum</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 24px;">Kontakt</h4>
+                    <p style="opacity: 0.7;">office@hst-solar.com</p>
+                    <p style="opacity: 0.7;">+49 (0) 89 123 456 78</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Hueck Solarthermal Technologies GmbH. Alle Rechte vorbehalten. | BMWi gefördert | Patent-geschützt.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
